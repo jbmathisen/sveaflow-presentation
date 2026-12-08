@@ -1,0 +1,54 @@
+# SveaFlow: presentation for Aeronautics Hackathon 2026
+
+A single HTML slide deck, about 7 minutes, with room for a live walkthrough of SveaFlow in a separate window.
+
+## Open it
+
+Open `index.html` in Chrome or Edge. Full screen with `F`.
+
+## Structure
+
+One headline per slide states the point; read in order, the headlines tell the whole argument. Explanations and timing are in the speaker notes (`N`), not on the slides.
+
+| # | Headline | Notes timing |
+|---|---|---|
+| 1 | Everyone sees the same hall. (team photos) | about 30 s |
+| 2 | Each expert sees their own hall, so problems show up late. | about 45 s |
+| 3 | Everyone proposes in one hall, geometry checks it, and a person decides. | about 45 s |
+| 4 | Now on Saab's own drawings, from empty site to full hall. (Open SveaFlow button) | about 15 s |
+| 5 | Live. (holding slide while the demo runs in the SveaFlow window) | about 4 min |
+| 6 | Saab can agree on a layout before simulation, and the core already works. | about 1 min |
+| 7 | Next step: test it on a real hall, in a real layout meeting. | end |
+
+## Keys
+
+| Key | Action |
+|---|---|
+| ← → / Space | Move between slides |
+| Home / End | First / last slide |
+| N | Show speaker notes at the bottom |
+| T | Show and start/stop the timer (small, bottom-right; orange after 7:00) |
+| R | Reset and hide the timer |
+| F | Full screen |
+
+## Set the tool address
+
+The button on slide 4 opens the tool. The address is set at the top of the script in `index.html`:
+
+```js
+const TOOL_URL = 'http://localhost:5173/?stage&meeting=browser';
+```
+
+Adjust it to the port and query you use when you run SveaFlow locally (see `5-kod` in the project folder, `npm run dev`).
+
+## Assets
+
+- `assets/logo/sveaflow-logo.png`: the SveaFlow logo as the app shows it (`src/assets/logo.png` in the `sveaflow-meeting` repo). Used on slide 1.
+- `assets/logo/sveaflow-icon.svg`: the favicon (`app/public/favicon.svg`). Used only as the browser-tab icon.
+- `assets/team/`: team photos from the project folder `bilder/`, cropped to squares.
+
+## Notes
+
+- The deck is in English. The tool's material is in Swedish.
+- Demo figures and the meeting are prototype material. Slide 6 says so in one line.
+- Team roles are not shown. Add them on slide 1 when confirmed.

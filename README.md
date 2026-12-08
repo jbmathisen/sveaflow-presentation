@@ -2,6 +2,10 @@
 
 A single HTML slide deck, about 7 minutes, with room for a live walkthrough of SveaFlow in a separate window.
 
+## Editing it
+
+Read [AGENTS.md](AGENTS.md) first (it is written for people and AI assistants), and log every change in [CHANGELOG.md](CHANGELOG.md).
+
 ## Open it
 
 Open `index.html` in Chrome or Edge. Full screen with `F`.

@@ -14,11 +14,13 @@ One headline per slide states the point; read in order, the headlines tell the w
 |---|---|---|
 | 1 | Everyone sees the same hall. (team photos) | about 30 s |
 | 2 | Each expert sees their own hall, so problems show up late. | about 45 s |
-| 3 | Everyone proposes in one hall, geometry checks it, and a person decides. | about 45 s |
-| 4 | Now on Saab's own drawings, from empty site to full hall. (Open SveaFlow button) | about 15 s |
+| 3 | Anyone can propose a layout. A person picks one. | about 45 s |
+| 4 | Here it is on Saab's own drawings. (Open SveaFlow button) | about 15 s |
 | 5 | Live. (holding slide while the demo runs in the SveaFlow window) | about 4 min |
-| 6 | Saab can agree on a layout before simulation, and the core already works. | about 1 min |
-| 7 | Next step: test it on a real hall, in a real layout meeting. | end |
+| 6 | You can compare layouts today, before anyone simulates them. | about 1 min |
+| 7 | Let us test it in one of your layout meetings. | end |
+
+The previous version of the deck is kept as `v1.html`.
 
 ## Keys
 

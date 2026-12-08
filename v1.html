@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SveaFlow · Aeronautics Hackathon 2026 · Presentation</title>
+<link rel="icon" href="assets/logo/sveaflow-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* White paper, violet ink, hairline rules. One headline per slide that
+     states the point; everything else is a picture or a few words.
+     Timing and explanation live in the speaker notes (N), never on a slide. */
+  :root {
+    --paper:    #ffffff;
+    --ink:      #1c1527;
+    --graphite: #5d5569;
+    --hairline: #e2ddea;
+    --mist:     #f5f2fa;
+    --violet:   #6d28e8;
+
+    --display: "Schibsted Grotesk", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #ebe8f0; overflow: hidden; }
+  body { font-family: var(--body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  /* 16:9 stage, scaled to fit the window */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: 1600px; height: 900px; margin-left: -800px; margin-top: -450px;
+    background: var(--paper); overflow: hidden;
+  }
+  .stage::before, .stage::after {
+    content: ""; position: absolute; width: 22px; height: 22px; z-index: 2; pointer-events: none;
+  }
+  .stage::before { left: 40px; top: 40px; border-left: 1.5px solid var(--ink); border-top: 1.5px solid var(--ink); }
+  .stage::after { right: 40px; top: 40px; border-right: 1.5px solid var(--ink); border-top: 1.5px solid var(--ink); }
+
+  /* Bottom padding keeps the lower corners empty for the presenter timer. */
+  .slide {
+    position: absolute; inset: 0; padding: 104px 104px 110px;
+    display: none; flex-direction: column;
+  }
+  .slide.active { display: flex; animation: in .4s cubic-bezier(.2,.7,.2,1); }
+  @keyframes in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--ink); }
+  h1 { font-size: 112px; line-height: .96; letter-spacing: -.035em; font-weight: 800; }
+  h2 { font-size: 64px; line-height: 1.06; letter-spacing: -.028em; max-width: 1280px; }
+  .v { color: var(--violet); }
+  .lead { font-size: 30px; line-height: 1.4; color: var(--graphite); max-width: 760px; }
+
+  /* ---------- 1. Title ---------- */
+  .s-title .wrap { display: grid; grid-template-columns: 1fr 500px; gap: 80px; flex: 1; min-height: 0; }
+  .s-title .left { display: flex; flex-direction: column; }
+  .s-title .logo { display: flex; align-items: center; gap: 20px; }
+  .s-title .logo img { width: 72px; height: 72px; object-fit: contain; }
+  .s-title .logo span { font: 700 36px/1 var(--display); letter-spacing: -.02em; }
+  .s-title h1 { margin-top: 70px; }
+  .s-title h1 .v { display: block; }
+  .s-title .lead { margin-top: 36px; }
+  .s-title .event { margin-top: auto; font: 500 20px/1 var(--mono); color: var(--graphite); }
+  .team { align-self: end; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .member figure { margin: 0; }
+  .member img {
+    display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+    background: var(--mist); outline: 1px solid var(--hairline); outline-offset: -1px;
+  }
+  .member figcaption { margin-top: 10px; font: 600 24px/1 var(--display); letter-spacing: -.01em; }
+
+  /* ---------- 2. Challenge: the loop between three roles ---------- */
+  .loop-fig { margin-top: 64px; width: 100%; height: auto; display: block; overflow: visible; }
+  .loop-fig .box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+  .loop-fig .role { font: 500 20px var(--mono); letter-spacing: .08em; fill: var(--violet); }
+  .loop-fig .what { font: 700 34px var(--display); fill: var(--ink); letter-spacing: -.01em; }
+  .loop-fig .edge { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .loop-fig .back { fill: none; stroke: var(--violet); stroke-width: 2; stroke-dasharray: 8 7; }
+  .loop-fig .lbl { font: 400 22px var(--body); fill: var(--graphite); }
+  .loop-fig .lbl-v { font: 500 24px var(--body); fill: var(--violet); }
+  .quote { margin-top: auto; font: 500 30px/1.3 var(--display); color: var(--ink); }
+  .quote span { font: 400 20px var(--mono); color: var(--graphite); margin-left: 16px; }
+
+  /* ---------- 3. Solution: five steps on one line ---------- */
+  .track { margin-top: 92px; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 28px; }
+  .track::before { content: ""; position: absolute; left: 0; right: 0; top: 27px; height: 1.5px; background: var(--ink); }
+  .step { position: relative; }
+  .step .n {
+    position: relative; width: 56px; height: 56px; display: grid; place-items: center;
+    background: var(--paper); border: 1.5px solid var(--ink); font: 500 22px/1 var(--mono);
+  }
+  .step h3 { font-size: 34px; line-height: 1.05; margin-top: 28px; letter-spacing: -.012em; }
+  .step p { font-size: 24px; line-height: 1.35; color: var(--graphite); margin-top: 12px; }
+  .step.human .n { background: var(--violet); border-color: var(--violet); color: #fff; }
+  .step.human h3 { color: var(--violet); }
+  .rule-line {
+    margin-top: auto; align-self: flex-start; font: 600 30px/1.2 var(--display); color: var(--ink);
+    padding: 20px 28px; background: var(--mist); border-left: 4px solid var(--violet);
+  }
+
+  /* ---------- 4. Hand-over ---------- */
+  .s-hand .wrap { display: grid; grid-template-columns: 1fr 660px; gap: 80px; flex: 1; min-height: 0; }
+  .s-hand .left { display: flex; flex-direction: column; }
+  .s-hand h2 { font-size: 72px; }
+  .cmds { list-style: none; counter-reset: c; border-top: 1.5px solid var(--ink); align-self: start; margin-top: 12px; }
+  .cmds li {
+    counter-increment: c; display: grid; grid-template-columns: 64px 1fr; align-items: baseline;
+    font-size: 30px; line-height: 1.3; padding: 24px 0; border-bottom: 1px solid var(--hairline);
+  }
+  .cmds li::before { content: "0" counter(c); font: 500 20px/1 var(--mono); color: var(--violet); }
+  .cmds li span { color: var(--graphite); }
+  .btn {
+    margin-top: auto; align-self: flex-start;
+    font: 600 28px/1 var(--display); letter-spacing: -.005em; color: #fff; background: var(--violet);
+    padding: 24px 32px; border: 0; border-radius: 4px; cursor: pointer; display: inline-flex; gap: 22px; align-items: center;
+    transition: background .15s;
+  }
+  .btn::after { content: "\2197"; font-family: var(--mono); font-weight: 400; }
+  .btn:hover { background: var(--ink); }
+  .btn:focus-visible { outline: 3px solid var(--violet); outline-offset: 5px; }
+
+  /* ---------- 5. Live holding slide ---------- */
+  .s-live { justify-content: center; }
+  .s-live .big { font: 800 300px/.82 var(--display); letter-spacing: -.055em; color: var(--ink); }
+  .s-live .big .v { color: var(--violet); }
+  /* Four equal grid cells: the labels can never overlap, at any size. */
+  .beats { margin-top: 110px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; border-top: 1.5px solid var(--ink); }
+  .beats div { position: relative; padding-top: 30px; font: 600 30px/1.2 var(--display); color: var(--ink); }
+  .beats div::before { content: ""; position: absolute; left: 0; top: -7px; width: 12px; height: 12px; background: var(--violet); }
+
+  /* ---------- 6. Value: works today vs next ---------- */
+  .s-value h2 { font-size: 60px; }
+  .status { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); }
+  .status > div { padding: 30px 36px 34px; }
+  .status > div + div { border-left: 1.5px dashed var(--graphite); }
+  .status h3 { font: 700 32px/1 var(--display); display: flex; align-items: center; gap: 14px; }
+  .status h3::before { content: ""; width: 16px; height: 16px; flex: none; }
+  .status .now h3::before { background: var(--violet); }
+  .status .next h3::before { border: 2px dashed var(--violet); }
+  .status ul { list-style: none; margin-top: 22px; display: grid; gap: 14px; }
+  .status li { font-size: 27px; line-height: 1.3; }
+  .status .next li { color: var(--graphite); }
+  .status b { font-weight: 600; color: var(--violet); }
+  .honest { margin-top: 30px; font: 400 22px/1.4 var(--mono); color: var(--graphite); }
+
+  /* ---------- 7. Ask ---------- */
+  .s-ask { justify-content: center; }
+  .s-ask h2 { font-size: 104px; line-height: .98; letter-spacing: -.04em; max-width: 1320px; }
+  .s-ask .contact { margin-top: 72px; font: 500 24px/1 var(--mono); color: var(--graphite); display: flex; gap: 16px; align-items: center; }
+  .s-ask .contact::before { content: ""; width: 10px; height: 10px; background: var(--violet); }
+
+  /* ---------- Presenter tools ---------- */
+  /* Timer: hidden until T is pressed, small, in the bottom-right corner,
+     which every slide keeps empty (see .slide padding). */
+  .hud {
+    position: fixed; right: 12px; bottom: 10px; z-index: 10; display: none;
+    font: 500 13px/1 var(--mono); color: #e9e4f3; background: rgba(28,21,39,.72);
+    padding: 6px 9px; border-radius: 3px; gap: 8px; align-items: center; user-select: none;
+  }
+  body.timer-on .hud { display: flex; }
+  body.show-notes .hud { bottom: calc(34vh + 10px); }
+  .hud .run { color: #b99bff; }
+  .hud .over { color: #ff9a76; }
+  .hud .muted { color: #9a92ab; font-weight: 400; }
+  .hint-bar {
+    position: fixed; left: 12px; bottom: 10px; z-index: 10; font: 13px/1.2 var(--mono);
+    color: #6e667c; animation: fade 1s ease 6s forwards;
+  }
+  @keyframes fade { to { opacity: 0; } }
+  .notes {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: none;
+    max-height: 34vh; overflow: auto; background: rgba(28,21,39,.97); border-top: 3px solid var(--violet);
+    padding: 18px 28px 22px; font: 19px/1.45 var(--body); color: #ece8f4;
+  }
+  body.show-notes .notes { display: block; }
+  .notes h4 { font: 500 14px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: #b99bff; margin-bottom: 10px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slide.active { animation: none; }
+    .hint-bar { animation: none; opacity: .8; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+
+  <!-- 1. Title and team -->
+  <section class="slide s-title" data-time="about 30 s" data-notes="Say the four names, then the one-sentence summary: SveaFlow is one shared 3D view of a production hall for planners, logistics and operators; every layout proposal is checked against the brief with computed geometry, and a person decides. Do not explain the tool yet.">
+    <div class="wrap">
+      <div class="left">
+        <div class="logo">
+          <img src="assets/logo/sveaflow-logo.png" alt="SveaFlow logo">
+          <span>SveaFlow</span>
+        </div>
+        <h1>Everyone sees <span class="v">the same hall.</span></h1>
+        <p class="lead">A shared 3D hall where every layout proposal is checked against the brief, and a person decides.</p>
+        <div class="event">Aeronautics Hackathon 2026</div>
+      </div>
+      <div class="team" aria-label="Team">
+        <div class="member"><figure><img src="assets/team/shafir.jpg" alt="Shafir"><figcaption>Shafir</figcaption></figure></div>
+        <div class="member"><figure><img src="assets/team/timothy.jpg" alt="Timothy"><figcaption>Timothy</figcaption></figure></div>
+        <div class="member"><figure><img src="assets/team/gustaf.jpg" alt="Gustaf"><figcaption>Gustaf</figcaption></figure></div>
+        <div class="member"><figure><img src="assets/team/jonathan.jpg" alt="Jonathan"><figcaption>Jonathan</figcaption></figure></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The challenge -->
+  <section class="slide s-challenge" data-time="about 45 s" data-notes="Planners think in floor space and capacity, logistics in routes and material flow, operators in how the work is done at the station. Each uses their own terms. Walk the loop left to right: a layout decision changes delivery, delivery changes how the operator reaches the jig, and that can force a new layout. When each person sees only their part, problems show up late, when they are slowest and most expensive to fix. Close with Saab's own words from the kickoff: layout is 'not for a single person'.">
+    <h2>Each expert sees their own hall, so problems show up <span class="v">late.</span></h2>
+    <svg class="loop-fig" viewBox="0 0 1392 330" role="img" aria-label="Planner: floor space. Logistics: routes. Operator: the station. A layout change moves delivery, delivery moves the operator's reach, and reach can force a new layout.">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c1527"/></marker>
+        <marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6d28e8"/></marker>
+      </defs>
+      <!-- nodes -->
+      <rect class="box" x="1" y="1" width="360" height="150"/>
+      <text class="role" x="32" y="52">PLANNER</text>
+      <text class="what" x="32" y="110">Floor space</text>
+
+      <rect class="box" x="516" y="1" width="360" height="150"/>
+      <text class="role" x="547" y="52">LOGISTICS</text>
+      <text class="what" x="547" y="110">Routes</text>
+
+      <rect class="box" x="1031" y="1" width="360" height="150"/>
+      <text class="role" x="1062" y="52">OPERATOR</text>
+      <text class="what" x="1062" y="110">The station</text>
+
+      <!-- forward edges -->
+      <line class="edge" x1="364" y1="76" x2="510" y2="76" marker-end="url(#ah)"/>
+      <text class="lbl" x="437" y="60" text-anchor="middle">delivery</text>
+      <line class="edge" x1="879" y1="76" x2="1025" y2="76" marker-end="url(#ah)"/>
+      <text class="lbl" x="952" y="60" text-anchor="middle">reach</text>
+
+      <!-- return edge -->
+      <path class="back" d="M1211 154 V250 H181 V160" marker-end="url(#ahv)"/>
+      <text class="lbl-v" x="696" y="300" text-anchor="middle">which can force a new layout</text>
+    </svg>
+    <p class="quote">“Not for a single person.”<span>Saab, on layout</span></p>
+  </section>
+
+  <!-- 3. Our solution -->
+  <section class="slide s-solution" data-time="about 45 s" data-notes="Walk the five steps. Management sets the brief as measurable requirements, for example aisle width or floor area. Anyone makes a copy with their change; nobody edits someone else's layout. Proposals sit side by side in one 3D hall that every role sees. Area, aisle width and clashes are computed from the geometry and compared with the brief. A person decides, and the chosen layout goes on to the heavy simulation tools. Stress: the numbers come from geometry, not from AI, and the AI never changes the layout itself. Do not promise simulation: Saab asked for layout.">
+    <h2>Everyone proposes in one hall, geometry checks it, and <span class="v">a person decides.</span></h2>
+    <div class="track">
+      <div class="step"><div class="n">1</div><h3>The brief</h3><p>as measurable requirements</p></div>
+      <div class="step"><div class="n">2</div><h3>Proposals</h3><p>copies, never edits</p></div>
+      <div class="step"><div class="n">3</div><h3>One 3D hall</h3><p>side by side, for every role</p></div>
+      <div class="step"><div class="n">4</div><h3>Checks</h3><p>area, aisles, clashes</p></div>
+      <div class="step human"><div class="n">5</div><h3>A person decides</h3><p>then on to the heavy tools</p></div>
+    </div>
+    <p class="rule-line">The AI never changes the layout itself.</p>
+  </section>
+
+  <!-- 4. Live demo: hand-over -->
+  <section class="slide s-hand" data-time="about 15 s" data-notes="Switch to the SveaFlow window now; it should already be open on the demo page. Before going on stage: reload the demo page once and check the hall loads. Press Open SveaFlow only if the window was closed. The address is TOOL_URL at the bottom of this file.">
+    <div class="wrap">
+      <div class="left">
+        <h2>Now on Saab’s own drawings, from empty site to <span class="v">full hall.</span></h2>
+        <button class="btn" type="button" data-open-tool>Open SveaFlow</button>
+      </div>
+      <ol class="cmds">
+        <li><div>Drop the site plan <span>· the site appears</span></div></li>
+        <li><div>Enter the empty assembly hall</div></li>
+        <li><div>Import the assembly-hall drawing <span>· the hall fills</span></div></li>
+        <li><div>Ask for layout options, the safety view and logistics outside</div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Live demo stage (holding slide) -->
+  <section class="slide s-live" data-time="about 4 min" data-notes="LIVE, about 4 minutes, in the SveaFlow window. This slide is only a backdrop if the demo window is covered. Rough beats: new hall (floor plan, 3D, material flow) about 1 min; layout options with figures, pick one, about 1.5 min; safety view (heatmap, choke points, escape routes) about 1 min; logistics outside (site, detour, shift change) about 30 s. Pause briefly after 'go with option...'. Say once: the heatmap and escape routes are model estimates. Full voice script: 10-demo/demo-script.md.">
+    <div class="big">Live<span class="v">.</span></div>
+    <div class="beats" aria-label="Demo order">
+      <div>The new hall</div>
+      <div>Layout options</div>
+      <div>Safety view</div>
+      <div>Logistics outside</div>
+    </div>
+  </section>
+
+  <!-- 6. Value and status -->
+  <section class="slide s-value" data-time="about 1 min" data-notes="Value to Saab: one picture for every role, so planning, logistics and the floor find problems early instead of late; many proposals, one decision by a person; the heavy simulation tools get a chosen layout, not a guess; heavy CAD data made light enough for a browser (271 MB became 3.3 MB, converted in advance). Then be explicit: left is what works today, right is future potential. Say the honesty line aloud: the meeting in the demo is a scripted prototype, and heatmap and escape routes are model estimates, not measurements.">
+    <h2>Saab can agree on a layout before simulation, and <span class="v">the core already works.</span></h2>
+    <div class="status">
+      <div class="now">
+        <h3>Works today</h3>
+        <ul>
+          <li>3D hall: drag, snap, undo; clashes turn red</li>
+          <li>Proposals side by side, area and clash checks</li>
+          <li>Saab’s drawing read in as 26 objects</li>
+          <li>CAD model <b>271 MB → 3.3 MB</b></li>
+        </ul>
+      </div>
+      <div class="next">
+        <h3>Next</h3>
+        <ul>
+          <li>Flow between jigs and buildings</li>
+          <li>Export to simulation tools</li>
+          <li>AI summary of each proposal</li>
+          <li>Tests with planners and operators</li>
+        </ul>
+      </div>
+    </div>
+    <p class="honest">Demo meeting: scripted prototype. Heatmap and escape routes: model estimates.</p>
+  </section>
+
+  <!-- 7. Close -->
+  <section class="slide s-ask" data-time="end, about 10 s" data-notes="Close on the ask, then ask the jury directly: would you move this forward? We would like to test SveaFlow on a real hall and in a real meeting, with the people who use the layout. Then questions. If time is short, skip questions.">
+    <h2>Next step: test it on a real hall, in <span class="v">a real layout meeting.</span></h2>
+    <div class="contact">Questions welcome</div>
+  </section>
+
+  </div>
+
+<div class="hud" id="hud"><span id="clock">0:00</span><span class="muted" id="budget">/ 7:00</span></div>
+<div class="hint-bar">← → move · N notes · T timer · R reset timer · F fullscreen</div>
+<div class="notes" id="notes"></div>
+
+<script>
+  /* Set the address of the tool here. Adjust the port and query to the one you run. */
+  const TOOL_URL = 'http://localhost:5173/?stage&meeting=browser';
+
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const stage = document.getElementById('stage');
+  const notesEl = document.getElementById('notes');
+  const clockEl = document.getElementById('clock');
+  const BUDGET = 7 * 60;
+  let index = 0;
+
+  function fit() {
+    const s = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+    stage.style.transform = 'scale(' + s + ')';
+  }
+
+  function show(n) {
+    index = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === index));
+    const cur = slides[index];
+    notesEl.innerHTML = '<h4>Slide ' + (index + 1) + ' / ' + slides.length + ' · ' + cur.dataset.time + '</h4><p>' + cur.dataset.notes + '</p>';
+    history.replaceState(null, '', '#' + (index + 1));
+  }
+
+  // Timer: hidden until T. T starts/stops, R resets and hides. Turns orange after 7:00.
+  let elapsed = 0, running = false, timer = null;
+  function fmt(sec) {
+    const m = Math.floor(sec / 60), s = sec % 60;
+    return m + ':' + String(s).padStart(2, '0');
+  }
+  function paint() {
+    clockEl.textContent = fmt(elapsed);
+    clockEl.className = elapsed > BUDGET ? 'over' : (running ? 'run' : '');
+    document.body.classList.toggle('timer-on', running || elapsed > 0);
+  }
+  function toggleTimer() {
+    running = !running;
+    if (running) { timer = setInterval(() => { elapsed++; paint(); }, 1000); }
+    else { clearInterval(timer); }
+    paint();
+  }
+  function resetTimer() {
+    running = false; clearInterval(timer); elapsed = 0; paint();
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest && e.target.closest('button')) { if (e.key !== 'Enter') return; }
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case ' ': show(index + 1); e.preventDefault(); break;
+      case 'ArrowLeft': case 'PageUp': show(index - 1); e.preventDefault(); break;
+      case 'Home': show(0); break;
+      case 'End': show(slides.length - 1); break;
+      case 'n': case 'N': document.body.classList.toggle('show-notes'); break;
+      case 't': case 'T': toggleTimer(); break;
+      case 'r': case 'R': resetTimer(); break;
+      case 'f': case 'F':
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.();
+        break;
+    }
+  });
+
+  document.querySelectorAll('[data-open-tool]').forEach((b) => {
+    b.addEventListener('click', () => window.open(TOOL_URL, 'sveaflow-tool'));
+  });
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => {
+    const n = parseInt(location.hash.slice(1), 10);
+    if (!isNaN(n)) show(n - 1);
+  });
+
+  fit();
+  paint();
+  const start = parseInt(location.hash.slice(1), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

@@ -60,9 +60,8 @@
   .s-title .logo { display: flex; align-items: center; gap: 20px; }
   .s-title .logo img { width: 72px; height: 72px; object-fit: contain; }
   .s-title .logo span { font: 700 36px/1 var(--display); letter-spacing: -.02em; }
-  .s-title h1 { margin-top: 70px; }
-  .s-title h1 .v { display: block; }
-  .s-title .lead { margin-top: 36px; }
+  .s-title h1 { margin-top: 52px; font-size: 88px; line-height: 1.06; }
+  .s-title .lead { margin-top: 36px; margin-bottom: 32px; }
   .s-title .event { margin-top: auto; font: 500 20px/1 var(--mono); color: var(--graphite); }
   .team { align-self: end; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   .member figure { margin: 0; }
@@ -102,7 +101,9 @@
   }
 
   /* ---------- 4. Hand-over ---------- */
-  .s-hand .wrap { display: grid; grid-template-columns: 1fr 660px; gap: 80px; flex: 1; min-height: 0; }
+  .s-hand .wrap { display: grid; grid-template-columns: 1fr 960px; gap: 64px; flex: 1; min-height: 0; align-items: center; }
+  .s-hand .shot { margin: 0; border: 1.5px solid var(--hair); box-shadow: 0 18px 48px rgba(28,21,39,.12); }
+  .s-hand .shot img { display: block; width: 100%; height: auto; }
   .s-hand .left { display: flex; flex-direction: column; }
   .s-hand h2 { font-size: 72px; }
   .cmds { list-style: none; counter-reset: c; border-top: 1.5px solid var(--ink); align-self: start; margin-top: 12px; }
@@ -123,13 +124,7 @@
   .btn:focus-visible { outline: 3px solid var(--violet); outline-offset: 5px; }
 
   /* ---------- 5. Live holding slide ---------- */
-  .s-live { justify-content: center; }
-  .s-live .big { font: 800 300px/.82 var(--display); letter-spacing: -.055em; color: var(--ink); }
-  .s-live .big .v { color: var(--violet); }
   /* Four equal grid cells: the labels can never overlap, at any size. */
-  .beats { margin-top: 110px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; border-top: 1.5px solid var(--ink); }
-  .beats div { position: relative; padding-top: 30px; font: 600 30px/1.2 var(--display); color: var(--ink); }
-  .beats div::before { content: ""; position: absolute; left: 0; top: -7px; width: 12px; height: 12px; background: var(--violet); }
 
   /* ---------- 6. Value: works today vs next ---------- */
   .s-value h2 { font-size: 60px; }
@@ -151,6 +146,59 @@
   .s-ask h2 { font-size: 104px; line-height: .98; letter-spacing: -.04em; max-width: 1320px; }
   .s-ask .contact { margin-top: 72px; font: 500 24px/1 var(--mono); color: var(--graphite); display: flex; gap: 16px; align-items: center; }
   .s-ask .contact::before { content: ""; width: 10px; height: 10px; background: var(--violet); }
+
+  /* ---------- 6. How it is built: nine cards, dark = in the demo, grey = built ---------- */
+  .s-stack { padding-top: 76px; padding-bottom: 72px; }
+  .s-stack h2 { font-size: 54px; max-width: none; white-space: nowrap; }
+  .s-stack .cards { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .s-stack .card { border: 1.5px solid var(--ink); padding: 14px 22px 14px; background: var(--paper); }
+  .s-stack .card h3 {
+    font: 500 16px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--violet);
+    padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px solid var(--hairline);
+  }
+  .s-stack .card ul { list-style: none; display: grid; gap: 3px; }
+  .s-stack .card li { font: 600 21px/1.2 var(--display); letter-spacing: -.005em; color: var(--ink); }
+  .s-stack .card li small { font: 400 17px/1.3 var(--body); color: var(--graphite); letter-spacing: 0; margin-left: 8px; }
+  .s-stack .card li.built { color: var(--graphite); font-weight: 500; }
+  .s-stack .legend { margin-top: 18px; display: flex; gap: 40px; align-items: center; font: 500 18px/1 var(--mono); color: var(--graphite); }
+  .s-stack .legend i { display: inline-block; width: 14px; height: 14px; margin-right: 10px; vertical-align: -2px; }
+  .s-stack .legend .k-demo i { background: var(--ink); }
+  .s-stack .legend .k-built i { border: 1.5px solid var(--graphite); }
+    .s-stack .flow {
+    margin-top: 22px; align-self: flex-start; font: 600 26px/1.2 var(--display); letter-spacing: -.01em;
+    padding: 12px 24px; background: var(--mist); border-left: 4px solid var(--violet);
+  }
+  .s-stack .flow em { display: block; margin-top: 6px; font: italic 400 20px/1.35 var(--body); color: var(--graphite); letter-spacing: 0; }
+
+  /* ---------- Round 2: chain, picture, after-demo ---------- */
+  .chain { margin-top: auto; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 44px; }
+  .chain .link { position: relative; border: 1.5px solid var(--ink); padding: 34px 30px; min-height: 230px; display: flex; align-items: flex-end; font: 600 30px/1.22 var(--display); letter-spacing: -.01em; }
+  .chain .link + .link::before { content: "\2192"; position: absolute; left: -33px; top: 50%; transform: translateY(-50%); font: 400 34px/1 var(--mono); color: var(--violet); }
+  .chain .link.end { background: var(--violet); border-color: var(--violet); color: #fff; }
+  .costs { margin-top: auto; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 32px; }
+  .costs div { border-top: 4px solid var(--violet); padding-top: 22px; }
+  .costs b { display: block; font: 700 44px/1.1 var(--display); }
+  .costs span { display: block; margin-top: 14px; font: 400 27px/1.4 var(--body); color: var(--graphite); }
+
+  .picture { margin-top: auto; display: grid; grid-template-columns: 1fr 1.25fr 1fr; grid-template-rows: auto auto; gap: 22px; align-items: stretch; }
+  .picture .lens { border: 1.5px solid var(--ink); padding: 26px 30px; }
+  .picture .lens b { display: block; font: 700 32px/1.1 var(--display); }
+  .picture .lens span { display: block; margin-top: 10px; font: 400 22px/1.3 var(--body); color: var(--graphite); }
+  .picture .lens.next { border-style: dashed; border-color: var(--graphite); }
+  .picture .lens.tl { grid-area: 1 / 1; }
+  .picture .lens.tr { grid-area: 1 / 3; }
+  .picture .lens.bl { grid-area: 2 / 1; }
+  .picture .lens.br { grid-area: 2 / 3; }
+  .picture .hall { grid-area: 1 / 2 / span 2 / span 1; background: var(--violet); color: #fff; padding: 34px 36px; display: flex; flex-direction: column; justify-content: center; }
+  .picture .hall b { font: 700 40px/1.1 var(--display); }
+  .picture .hall span { margin-top: 12px; font: 400 23px/1.3 var(--body); color: #efe8ff; }
+
+  .s-after h2 { font-size: 56px; }
+  .s-after .three { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 40px; }
+  .s-after .col { border-top: 4px solid var(--violet); padding-top: 22px; }
+  .s-after .col h3 { font: 700 38px/1.1 var(--display); }
+  .s-after .col p { margin-top: 16px; font: 400 30px/1.4 var(--body); color: var(--graphite); }
+  .s-after .col p b { font-weight: 700; color: var(--ink); }
 
   /* ---------- Presenter tools ---------- */
   /* Timer: hidden until T is pressed, small, in the bottom-right corner,
@@ -190,15 +238,15 @@
 <div class="stage" id="stage">
 
   <!-- 1. Title and team -->
-  <section class="slide s-title" data-time="about 30 s" data-notes="Say the four names, then the one-sentence summary: SveaFlow is one shared 3D view of a production hall for planners, logistics and operators; every layout proposal is checked against the brief with computed geometry, and a person decides. Do not explain the tool yet.">
+  <section class="slide s-title" data-time="about 30 s" data-notes="Say: We are Shafir, Timothy, Gustaf and Jonathan. With SveaFlow, the whole team shapes the factory together, before a single machine moves. Planners, logistics and operators design the factory in one shared workspace, each through their own lens, and see the effect of every change before it is built. Then stop; the next slide shows why this matters.">
     <div class="wrap">
       <div class="left">
         <div class="logo">
           <img src="assets/logo/sveaflow-logo.png" alt="SveaFlow logo">
           <span>SveaFlow</span>
         </div>
-        <h1>Everyone sees <span class="v">the same hall.</span></h1>
-        <p class="lead">A shared 3D hall for checking layout proposals against the brief.</p>
+        <h1>Shape the factory together, <span class="v">before a single machine moves.</span></h1>
+        <p class="lead">Planners, logistics and operators design the factory in one shared workspace, each through their own lens, and see the effect of every change before it is built.</p>
         <div class="event">Aeronautics Hackathon 2026</div>
       </div>
       <div class="team" aria-label="Team">
@@ -211,81 +259,87 @@
   </section>
 
   <!-- 2. The challenge -->
-  <section class="slide s-challenge" data-time="about 45 s" data-notes="Planners think in floor space and capacity, logistics in routes and material flow, operators in how the work is done at the station. Each uses their own terms. Walk the loop left to right: a layout decision changes delivery, delivery changes how the operator reaches the jig, and that can force a new layout. When each person sees only their part, problems show up late, when they are slowest and most expensive to fix. Close with Saab's own words from the kickoff: layout is 'not for a single person'.">
-    <h2>Each expert sees their own hall, so problems show up <span class="v">late.</span></h2>
-    <svg class="loop-fig" viewBox="0 0 1392 330" role="img" aria-label="Planner: floor space. Logistics: routes. Operator: the station. A layout change moves delivery, delivery moves the operator's reach, and reach can force a new layout.">
-      <defs>
-        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1c1527"/></marker>
-        <marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6d28e8"/></marker>
-      </defs>
-      <!-- nodes -->
-      <rect class="box" x="1" y="1" width="360" height="150"/>
-      <text class="role" x="32" y="52">PLANNER</text>
-      <text class="what" x="32" y="110">Floor space</text>
-
-      <rect class="box" x="516" y="1" width="360" height="150"/>
-      <text class="role" x="547" y="52">LOGISTICS</text>
-      <text class="what" x="547" y="110">Routes</text>
-
-      <rect class="box" x="1031" y="1" width="360" height="150"/>
-      <text class="role" x="1062" y="52">OPERATOR</text>
-      <text class="what" x="1062" y="110">The station</text>
-
-      <!-- forward edges -->
-      <line class="edge" x1="364" y1="76" x2="510" y2="76" marker-end="url(#ah)"/>
-      <text class="lbl" x="437" y="60" text-anchor="middle">delivery</text>
-      <line class="edge" x1="879" y1="76" x2="1025" y2="76" marker-end="url(#ah)"/>
-      <text class="lbl" x="952" y="60" text-anchor="middle">reach</text>
-
-      <!-- return edge -->
-      <path class="back" d="M1211 154 V250 H181 V160" marker-end="url(#ahv)"/>
-      <text class="lbl-v" x="696" y="300" text-anchor="middle">which can force a new layout</text>
-    </svg>
-    <p class="quote">“Not for a single person.”<span>Saab, on layout</span></p>
+  <section class="slide s-challenge" data-time="about 45 s" data-notes="Start with the trigger, said generically: someone spots a risk, an issue shows up on the floor, or the flow needs to improve, and the layout has to change. That never stops. Every change ripples, and the bill comes in four ways: time lost to rework and re-planning; friction from hand-offs and meetings to align views that never meet; safety risks found only in daily work; output lost while production stops for the fix. No figures: we have none for Saab. Saab's own words from the kickoff, if asked: the layout is 'not for a single person'.">
+    <h2>A factory layout is never finished, and every change <span class="v">ripples into safety, flow and output.</span></h2>
+    <div class="costs">
+      <div><b>Time</b><span>Rework and re-planning when a conflict shows up late.</span></div>
+      <div><b>Friction</b><span>Hand-offs and meetings to align views that never meet.</span></div>
+      <div><b>Safety</b><span>Crossing routes and blocked exits, found in daily work.</span></div>
+      <div><b>Output</b><span>Production that stops while the layout is fixed.</span></div>
+    </div>
   </section>
 
   <!-- 3. Our solution -->
-  <section class="slide s-solution" data-time="about 45 s" data-notes="Walk the five steps. Management sets the brief as measurable requirements, for example aisle width or floor area. Anyone makes a copy with their change; nobody edits someone else's layout. Proposals sit side by side in one 3D hall that every role sees. Area, aisle width and clashes are computed from the geometry and compared with the brief. A person decides, and the chosen layout goes on to the heavy simulation tools. Stress: the numbers come from geometry, not from AI, and the AI never changes the layout itself. Do not promise simulation: Saab asked for layout.">
-    <h2>Anyone can propose a layout.<br><span class="v">A person picks one.</span></h2>
-    <div class="track">
-      <div class="step"><div class="n">1</div><h3>The brief</h3><p>as measurable requirements</p></div>
-      <div class="step"><div class="n">2</div><h3>Proposals</h3><p>each in its own copy</p></div>
-      <div class="step"><div class="n">3</div><h3>One 3D hall</h3><p>side by side, for every role</p></div>
-      <div class="step"><div class="n">4</div><h3>Checks</h3><p>area, aisles, clashes</p></div>
-      <div class="step human"><div class="n">5</div><h3>A person decides</h3><p>then on to simulation</p></div>
+  <section class="slide s-solution" data-time="about 45 s" data-notes="This is the vision. One shared model where every discipline proposes, checks and decides together. Walk the picture: the shared model in the centre, the four steps around it. Anyone proposes; the checks run at once; routes are verified against measured flows; people choose with the evidence in view. If asked what exists today: proposing, the geometry checks and the choice are built; route verification against measured data is next. Slide 7 makes that split.">
+    <h2>One shared model where every discipline <span class="v">proposes, checks and decides together.</span></h2>
+    <div class="picture">
+      <div class="lens tl"><b>Propose</b><span>Anyone can put a layout forward.</span></div>
+      <div class="lens tr"><b>Check</b><span>Area, aisles and clashes, tested at once.</span></div>
+      <div class="hall"><b>The shared model</b><span>One 3D layout. Each role opens its own view.</span></div>
+      <div class="lens bl"><b>Verify routes</b><span>Against measured flows in the hall.</span></div>
+      <div class="lens br"><b>Decide</b><span>People choose, with the evidence in view.</span></div>
     </div>
-    <p class="rule-line">The AI never changes the layout itself.</p>
   </section>
 
   <!-- 4. Live demo: hand-over -->
-  <section class="slide s-hand" data-time="about 15 s" data-notes="Switch to the SveaFlow window now; it should already be open on the demo page. Before going on stage: reload the demo page once and check the hall loads. Press Open SveaFlow only if the window was closed. The address is TOOL_URL at the bottom of this file.">
+  <section class="slide s-hand" data-time="about 15 s, then the 4 min demo" data-notes="Say: let's run a layout meeting, live. Then switch to the SveaFlow window; it should already be open on the demo page. Demo beats, about 4 minutes: new hall (floor plan, 3D, material flow) about 1 min; layout options with figures, pick one, about 1.5 min; safety (heatmap, choke points, escape routes) about 1 min; logistics outside (site, detour, shift change) about 30 s. Pause after 'go with option...'. Say once: the meeting is a scripted prototype, and the heatmap and escape routes are model estimates. Full script: 10-demo/demo-script.md. Before going on stage: reload the SveaFlow window once. Press Open SveaFlow only if the window was closed; the address is TOOL_URL at the bottom of this file.">
     <div class="wrap">
       <div class="left">
-        <h2>Here it is on <span class="v">Saab’s own drawings.</span></h2>
+        <h2>Let's run a layout meeting, <span class="v">live.</span></h2>
         <button class="btn" type="button" data-open-tool>Open SveaFlow</button>
       </div>
-      <ol class="cmds">
-        <li><div>Drop the site plan <span>· the site appears</span></div></li>
-        <li><div>Enter the empty assembly hall</div></li>
-        <li><div>Import the assembly-hall drawing <span>· the hall fills</span></div></li>
-        <li><div>Ask for layout options, the safety view and logistics outside</div></li>
-      </ol>
+      <figure class="shot"><img src="assets/screens/sveaflow-hall.png" alt="SveaFlow showing a workshop in 3D with material-flow routes and operators"></figure>
     </div>
   </section>
 
-  <!-- 5. Live demo stage (holding slide) -->
-  <section class="slide s-live" data-time="about 4 min" data-notes="LIVE, about 4 minutes, in the SveaFlow window. This slide is only a backdrop if the demo window is covered. Rough beats: new hall (floor plan, 3D, material flow) about 1 min; layout options with figures, pick one, about 1.5 min; safety view (heatmap, choke points, escape routes) about 1 min; logistics outside (site, detour, shift change) about 30 s. Pause briefly after 'go with option...'. Say once: the heatmap and escape routes are model estimates. Full voice script: 10-demo/demo-script.md.">
-    <div class="big">Live<span class="v">.</span></div>
-    <div class="beats" aria-label="Demo order">
-      <div>The new hall</div>
-      <div>Layout options</div>
-      <div>Safety view</div>
-      <div>Logistics outside</div>
+  <!-- 5. After the demo -->
+  <section class="slide s-after" data-time="about 30 s" data-notes="Lift it from what we just showed to what it means: everyone tests their ideas live, while the layout can still change. Compare: layout options on the spot, with figures, and the team decides together. Measure: routes and distances, so conflicts show up on screen before they show up on the floor; in the demo, the ring-road detour came to about 4.1 to 7.7 km of forklift driving a day. Assess: safety risks quickly, with every role in the room.">
+    <h2>Everyone tests their ideas live in the meeting, <span class="v">while the layout can still change.</span></h2>
+    <div class="three">
+      <div class="col"><h3>Compare</h3><p><b>Layout</b> options on the spot, with figures, and decide together.</p></div>
+      <div class="col"><h3>Measure</h3><p><b>Logistics</b> routes and distances, and catch conflicts before the forklifts do.</p></div>
+      <div class="col"><h3>Assess</h3><p><b>Safety</b> risks quickly, with every role's view.</p></div>
     </div>
   </section>
 
-  <!-- 6. Value and status -->
-  <section class="slide s-value" data-time="about 1 min" data-notes="Value to Saab: one picture for every role, so planning, logistics and the floor find problems early instead of late; many proposals, one decision by a person; the heavy simulation tools get a chosen layout, not a guess; heavy CAD data made light enough for a browser (271 MB became 3.3 MB, converted in advance). Then be explicit: left is what works today, right is future potential. Say the honesty line aloud: the meeting in the demo is a scripted prototype, and heatmap and escape routes are model estimates, not measurements.">
+  <!-- 6. How it is built -->
+  <section class="slide s-stack" data-time="about 20 s" data-notes="Say it in one breath: everything you saw runs in the browser, as one codebase. The numbers come from plain code with tests. The assistant answers in writing and never changes the layout. Black items are in the live demo; grey items are built but were not shown. Do not read the cards line by line. Then the offline point: the checks run on a laptop with no internet; only weather and maps need a connection; the assistant can run on an open or in-house model if Saab wants everything inside its own walls. The offline claim is from reading the code; test it with Wi-Fi off before the final.">
+    <h2>Nothing to install: <span class="v">the whole tool runs in a browser.</span></h2>
+    <p class="flow">Works offline: the checks run on a laptop with no internet.<em>Only weather and maps need a connection, and the assistant can run on an open or in-house model.</em></p>
+    <div class="cards">
+      <div class="card"><h3>Interface</h3><ul>
+        <li>React 19</li><li>TypeScript</li><li>Vite</li><li>lucide icons</li>
+      </ul></div>
+      <div class="card"><h3>3D hall</h3><ul>
+        <li>three.js</li><li>React Three Fiber</li><li>drei</li><li class="built">three.js XR <small>VR, built</small></li>
+      </ul></div>
+      <div class="card"><h3>Checks</h3><ul>
+        <li>Geometry rules in TypeScript</li><li class="built">Vitest <small>tests</small></li>
+      </ul></div>
+      <div class="card"><h3>Drawings and CAD</h3><ul>
+        <li>pdf.js <small>PDF import</small></li><li>STEP converted ahead of time</li><li class="built">OpenCascade <small>WebAssembly, in browser</small></li>
+      </ul></div>
+      <div class="card"><h3>Voice</h3><ul>
+        <li>Browser speech <small>English</small></li><li class="built">Klang Pianissimo <small>Swedish, ONNX Runtime</small></li><li class="built">Python speech server</li>
+      </ul></div>
+      <div class="card"><h3>Assistant</h3><ul>
+        <li class="built">Claude <small>Anthropic SDK</small></li><li class="built">Nebius <small>backup model</small></li><li class="built">ElevenLabs <small>spoken replies</small></li>
+      </ul></div>
+      <div class="card"><h3>State and storage</h3><ul>
+        <li>zustand</li><li>immer</li><li class="built">idb-keyval <small>browser storage</small></li>
+      </ul></div>
+      <div class="card"><h3>Scripts and export</h3><ul>
+        <li class="built">QuickJS <small>WebAssembly sandbox</small></li><li class="built">jsPDF <small>PDF export</small></li>
+      </ul></div>
+      <div class="card"><h3>Hosting and tests</h3><ul>
+        <li class="built">Vercel <small>site and functions</small></li><li class="built">Playwright <small>browser tests</small></li><li class="built">oxlint, TypeScript</li>
+      </ul></div>
+    </div>
+    <div class="legend"><span class="k-demo"><i></i>In the live demo</span><span class="k-built"><i></i>Built, not shown</span></div>
+  </section>
+
+  <!-- 7. Value and status -->
+  <section class="slide s-value" data-time="about 40 s" data-notes="Value to Saab: one picture for every role, so planning, logistics and the floor find problems early instead of late; many proposals, one decision by a person; the heavy simulation tools get a chosen layout, not a guess; heavy CAD data made light enough for a browser (271 MB became 3.3 MB, converted in advance). Then be explicit: left is what works today, right is future potential. Say the honesty line aloud: the meeting in the demo is a scripted prototype, and heatmap and escape routes are model estimates, not measurements.">
     <h2>You can compare layouts today, <span class="v">before anyone simulates them.</span></h2>
     <div class="status">
       <div class="now">
@@ -295,6 +349,7 @@
           <li>Proposals side by side, area and clash checks</li>
           <li>Saab’s drawing read in as 26 objects</li>
           <li>CAD model <b>271 MB → 3.3 MB</b></li>
+          <li>Several buildings on one site</li>
         </ul>
       </div>
       <div class="next">
@@ -310,8 +365,8 @@
     <p class="honest">Demo meeting: scripted prototype. Heatmap and escape routes: model estimates.</p>
   </section>
 
-  <!-- 7. Close -->
-  <section class="slide s-ask" data-time="end, about 10 s" data-notes="Close on the ask, then ask the jury directly: would you move this forward? We would like to test SveaFlow on a real hall and in a real meeting, with the people who use the layout. Then questions. If time is short, skip questions.">
+  <!-- 8. Close -->
+  <section class="slide s-ask" data-time="end, about 10 s" data-notes="Say: our ask is simple. Test SveaFlow on a real hall, in a real layout meeting, with the people who use it. Then the last line: one model, so everyone sees the same hall. If there is time: when the right people meet in the same place at the right time, different languages and expertise can become an advantage. Tools like this should strengthen that conversation and leave the decisions to the people in it. Then questions. If time is short, skip questions.">
     <h2>Let us test it in <span class="v">one of your layout meetings.</span></h2>
   </section>
 

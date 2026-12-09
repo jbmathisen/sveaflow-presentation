@@ -16,13 +16,14 @@ One headline per slide states the point; read in order, the headlines tell the w
 
 | # | Headline | Notes timing |
 |---|---|---|
-| 1 | Everyone sees the same hall. (team photos) | about 30 s |
-| 2 | Each expert sees their own hall, so problems show up late. | about 45 s |
-| 3 | Anyone can propose a layout. A person picks one. | about 45 s |
-| 4 | Here it is on Saab's own drawings. (Open SveaFlow button) | about 15 s |
-| 5 | Live. (holding slide while the demo runs in the SveaFlow window) | about 4 min |
-| 6 | You can compare layouts today, before anyone simulates them. | about 1 min |
-| 7 | Let us test it in one of your layout meetings. | end |
+| 1 | Shape the factory together, before a single machine moves. | about 30 s |
+| 2 | A factory layout is never finished, and every change ripples into safety, flow and output. (four costs) | about 45 s |
+| 3 | One shared model where every discipline proposes, checks and decides together. | about 45 s |
+| 4 | Let's run a layout meeting, live. (screenshot; then the demo in the SveaFlow window) | about 15 s + 4 min |
+| 5 | Everyone tests their ideas live in the meeting, while the layout can still change. (compare, measure, assess) | about 30 s |
+| 6 | Nothing to install: the whole tool runs in a browser. (tech stack cards, offline line) | about 20 s |
+| 7 | You can compare layouts today, before anyone simulates them. | about 40 s |
+| 8 | Let us test it in one of your layout meetings. | end |
 
 The previous version of the deck is kept as `v1.html`.
 
@@ -51,6 +52,7 @@ Adjust it to the port and query you use when you run SveaFlow locally (see `5-ko
 
 - `assets/logo/sveaflow-logo.png`: the SveaFlow logo as the app shows it (`src/assets/logo.png` in the `sveaflow-meeting` repo). Used on slide 1.
 - `assets/logo/sveaflow-icon.svg`: the favicon (`app/public/favicon.svg`). Used only as the browser-tab icon.
+- `assets/screens/sveaflow-hall.png`: tool screenshot for slide 4 (a generic demo workshop, no Saab material).
 - `assets/team/`: team photos from the project folder `bilder/`, cropped to squares.
 
 ## Notes

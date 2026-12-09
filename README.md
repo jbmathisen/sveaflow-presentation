@@ -27,6 +27,13 @@ One headline per slide states the point; read in order, the headlines tell the w
 
 The previous version of the deck is kept as `v1.html`.
 
+## Speaker version and PDFs
+
+- `speaker.html`: every slide from `index.html`, framed, with proposed talking points below. The slides are the live deck (`index.html?embed#n`), so they always match it; the talking points are written in `speaker.html`. Open it in Chrome or Edge, or print it to PDF.
+- `SveaFlow-presentation.pdf`: the slides only, one per page.
+- `SveaFlow-speaker-version.pdf`: the speaker version as a PDF.
+- The PDFs are exports. After changing the deck, export them again (print `speaker.html` to PDF; screenshot each slide for the slides-only PDF).
+
 ## Keys
 
 | Key | Action |

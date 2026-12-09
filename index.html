@@ -218,6 +218,9 @@
     color: #6e667c; animation: fade 1s ease 6s forwards;
   }
   @keyframes fade { to { opacity: 0; } }
+  /* ?embed: used by speaker.html; no hint, no fade-in. */
+  body.embed .hint-bar { display: none; }
+  body.embed .slide.active { animation: none; }
   .notes {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; display: none;
     max-height: 34vh; overflow: auto; background: rgba(28,21,39,.97); border-top: 3px solid var(--violet);
@@ -380,6 +383,7 @@
   /* Set the address of the tool here. Adjust the port and query to the one you run. */
   const TOOL_URL = 'http://localhost:5173/?stage&meeting=browser';
 
+  if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
   const slides = Array.from(document.querySelectorAll('.slide'));
   const stage = document.getElementById('stage');
   const notesEl = document.getElementById('notes');

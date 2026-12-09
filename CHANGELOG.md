@@ -2,6 +2,11 @@
 
 Newest first. Add an entry with every change; the format is in [AGENTS.md](AGENTS.md).
 
+## 2026-12-09: speaker version (Jonathan)
+- New `speaker.html`: each slide framed, with proposed talking points below; exported as `SveaFlow-speaker-version.pdf`.
+- `index.html?embed` hides the keyboard hint and the fade-in, for use inside `speaker.html`.
+- The talking points are proposals, based on the notes and VOICEOVER.md. Who says what is still open.
+
 ## 2026-12-09: round 5 feedback (Jonathan)
 - Slide 2: one slide again. Title from option C ("A factory layout is never finished, and every change ripples into safety, flow and output"), body from option A (time, friction, safety, output). Triggers in the notes are generic: a risk, an issue, a flow to improve. Options B and the option labels removed.
 - Slide 5: "Layout", "Logistics" and "Safety" in bold at body size inside each column.

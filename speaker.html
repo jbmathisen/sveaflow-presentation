@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SveaFlow · Speaker version</title>
+<link rel="icon" href="assets/logo/sveaflow-icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;600&family=Schibsted+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+  /* Speaker version: each slide from index.html, framed, with proposed talking points below.
+     The slides are the live deck (index.html?embed#n), so they always match it.
+     The talking points are proposals; edit them here. Print or save as PDF for a handout. */
+  :root {
+    --violet: #6D28E8; --ink: #1C1527; --graphite: #5D5569; --hair: #E2DDEA; --mist: #F5F2FA;
+    --display: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", Consolas, monospace;
+  }
+  @page { size: 1600px 1240px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #E9E6EF; color: var(--ink); font-family: var(--body); }
+  .page {
+    width: 1600px; height: 1240px; margin: 0 auto 40px; padding: 56px 80px;
+    background: #fff; display: flex; flex-direction: column; break-after: page; overflow: hidden;
+  }
+  .frame { box-sizing: content-box; width: 1440px; height: 810px; border: 1.5px solid var(--ink); overflow: hidden; flex: none; position: relative; }
+  .frame::after { content: ""; position: absolute; inset: 0; border: 1.5px solid var(--ink); pointer-events: none; }
+  .frame iframe { width: 1600px; height: 900px; border: 0; transform: scale(.9); transform-origin: 0 0; display: block; }
+  .talk { margin-top: 36px; }
+  .talk header { display: flex; gap: 24px; align-items: baseline; border-bottom: 1.5px solid var(--hair); padding-bottom: 12px; }
+  .talk .n { font: 500 18px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--violet); }
+  .talk .t { font: 500 18px/1 var(--mono); color: var(--graphite); margin-left: auto; }
+  .talk h2 { font: 700 26px/1.2 var(--display); letter-spacing: -.01em; }
+  .talk ul { margin-top: 16px; padding-left: 26px; display: grid; gap: 8px; }
+  .talk li { font: 400 23px/1.4 var(--body); }
+  .talk li::marker { color: var(--violet); }
+  .talk q { font-weight: 600; }
+  .talk q::before { content: "\201C"; } .talk q::after { content: "\201D"; }
+  .talk .if { color: var(--graphite); }
+  @media print { body { background: #fff; } .page { margin: 0; } }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="frame"><iframe src="index.html?embed#1" title="Slide 1" loading="eager"></iframe></div>
+  <div class="talk">
+    <header><span class="n">Slide 1</span><h2>Opening: who we are and the one line</h2><span class="t">about 30 s</span></header>
+    <ul>
+      <li>Names first: <q>We are Shafir, Timothy, Gustaf and Jonathan.</q></li>
+      <li>The one line, said like the title: <q>With SveaFlow, the whole team shapes the factory together, before a single machine moves.</q></li>
+      <li>Who and how: planners, logistics and operators design the factory in one shared workspace, each through their own lens.</li>
+      <li>Stop there. Do not explain the tool yet; the next slide says why it matters.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <div class="frame"><iframe src="index.html?embed#2" title="Slide 2" loading="eager"></iframe></div>
+  <div class="talk">
+    <header><span class="n">Slide 2</span><h2>The problem: change never stops, and it costs</h2><span class="t">about 45 s</span></header>
+    <ul>
+      <li>A layout is never finished: someone spots a risk, an issue shows up on the floor, or the flow needs to improve.</li>
+      <li>Each expert sees only their part: the planner sees space, logistics sees routes, the operator sees the station.</li>
+      <li>So every change ripples, and the bill comes late. Walk the four: time, friction, safety, output.</li>
+      <li>No figures here; we have none for Saab.</li>
+      <li class="if">If asked: Saab's kickoff said the layout is <q>not for a single person</q>.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <div class="frame"><iframe src="index.html?embed#3" title="Slide 3" loading="eager"></iframe></div>
+  <div class="talk">
+    <header><span class="n">Slide 3</span><h2>The vision: one shared model for every discipline</h2><span class="t">about 45 s</span></header>
+    <ul>
+      <li>Say it as the vision: one shared model where every discipline proposes, checks and decides together.</li>
+      <li>Walk the four around the centre: anyone proposes; the checks run at once; routes are verified against measured flows; people choose with the evidence in view.</li>
+      <li>The assistant suggests and explains. It never changes the layout; people decide.</li>
+      <li class="if">If asked what exists today: proposing, the checks and the choice are built. Measured route data is next (slide 7).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <div class="frame"><iframe src="index.html?embed#4" title="Slide 4" loading="eager"></iframe></div>
+  <div class="talk">
+    <header><span class="n">Slide 4</span><h2>Hand-over and the live demo</h2><span class="t">15 s, then about 4 min</span></header>
+    <ul>
+      <li><q>Let's run a layout meeting, live.</q> Switch to the SveaFlow window.</li>
+      <li>New hall, about 1 min: floor plan, 3D, material flow.</li>
+      <li>Layout options, about 1.5 min: figures side by side. Pause after <q>go with option…</q></li>
+      <li>Safety, about 1 min: heatmap, choke points, escape routes. Logistics outside, about 30 s: site view, the forklift crossing, the detour.</li>
+      <li>Say once, calmly: the meeting is a scripted prototype; heatmap and escape routes are model estimates.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <div class="frame"><iframe src="index.html?embed#5" title="Slide 5" loading="eager"></iframe></div>
+  <div class="talk">
+    <header><span class="n">Slide 5</span><h2>After the demo: what it means</h2><span class="t">about 30 s</span></header>
+    <ul>
+      <li>Lift it from what we showed to what it means: everyone tests their ideas live, while the layout can still change.</li>
+      <li>Compare: layout options on the spot, with figures, and the team decides together.</li>
+      <li>Measure: routes and distances. Example from the demo: the ring-road detour came to about 4.1 to 7.7 km of forklift driving a day.</li>
+      <li>Assess: safety risks quickly, with every role in the room.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <div class="frame"><iframe src="index.html?embed#6" title="Slide 6" loading="eager"></iframe></div>
+  <div class="talk">
+    <header><span class="n">Slide 6</span><h2>How it is built</h2><span class="t">about 20 s</span></header>
+    <ul>
+      <li>One breath: everything you saw runs in a browser. Nothing to install.</li>
+      <li>The numbers come from tested geometry code; the assistant answers in writing.</li>
+      <li>Offline: the checks run on a laptop with no internet. Only weather and maps need a connection, and the assistant can run on an open or in-house model.</li>
+      <li>Black is in the demo, grey is built but not shown. Do not read the cards.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <div class="frame"><iframe src="index.html?embed#7" title="Slide 7" loading="eager"></iframe></div>
+  <div class="talk">
+    <header><span class="n">Slide 7</span><h2>What works today, and what comes next</h2><span class="t">about 40 s</span></header>
+    <ul>
+      <li>Be explicit: left is what works today, right is what comes next.</li>
+      <li>Today: compare proposals with area and clash checks; Saab's drawing read in as 26 objects; a 271 MB CAD model made light enough for a browser.</li>
+      <li>Next: flow between jigs and buildings, export to simulation tools, tests with planners and operators.</li>
+      <li>Say the honesty line aloud: the demo meeting is a scripted prototype, and heatmap and escape routes are model estimates.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="page">
+  <div class="frame"><iframe src="index.html?embed#8" title="Slide 8" loading="eager"></iframe></div>
+  <div class="talk">
+    <header><span class="n">Slide 8</span><h2>The ask</h2><span class="t">end</span></header>
+    <ul>
+      <li><q>Our ask is simple: test SveaFlow in one of your real layout meetings, with the people who use it.</q></li>
+      <li>If there is time: when the right people meet at the right time, different expertise becomes an advantage. The tool supports that conversation and leaves the decisions to people.</li>
+      <li>Then questions. If time is short, skip them.</li>
+    </ul>
+  </div>
+</section>
+
+</body>
+</html>

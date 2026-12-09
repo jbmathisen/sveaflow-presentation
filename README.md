@@ -60,6 +60,8 @@ Adjust it to the port and query you use when you run SveaFlow locally (see `5-ko
 - `assets/logo/sveaflow-logo.png`: the SveaFlow logo as the app shows it (`src/assets/logo.png` in the `sveaflow-meeting` repo). Used on slide 1.
 - `assets/logo/sveaflow-icon.svg`: the favicon (`app/public/favicon.svg`). Used only as the browser-tab icon.
 - `assets/screens/sveaflow-hall.png`: tool screenshot for slide 4 (a generic demo workshop, no Saab material).
+- `assets/3d/`: renders of the six aircraft build stages, the wing jig and the 271 MB turning centre, plus small thumbnails for the progress strip. The aircraft models are the app's own; the turning centre is a public GrabCAD model.
+- `assets/screens/compare.jpg`, `measure.jpg`, `assess.jpg`: tool screenshots for slide 5.
 - `assets/team/`: team photos from the project folder `bilder/`, cropped to squares.
 
 ## Notes

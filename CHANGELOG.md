@@ -2,6 +2,14 @@
 
 Newest first. Add an entry with every change; the format is in [AGENTS.md](AGENTS.md).
 
+## 2026-12-09: 3D version (colleague's design, added by Jonathan)
+- Every slide: a progress strip of six build stages of an aircraft, bottom right; the current stage is underlined in violet.
+- Slides 1, 2, 3, 4, 8: renders of the build stages (the app's own unbranded aircraft models) and a wing jig.
+- Slides 2, 3, 5, 6: lucide icons. Slide 5: three screenshots from the tool (plan, site logistics, risk heatmap). Slide 7: check and arrow markers, and the 271 MB turning centre (DMG Mori NTX 1000, a public GrabCAD model) with the caption "A real 271 MB STEP file, shown light in the browser".
+- The presenter timer moved to the bottom-left corner, since the strip uses the bottom right.
+- SveaFlow-presentation.pdf is now the colleague's 3D export. The speaker PDF still shows the previous look; export it again from speaker.html.
+- No copy changes apart from the slide 7 caption.
+
 ## 2026-12-09: speaker version (Jonathan)
 - New `speaker.html`: each slide framed, with proposed talking points below; exported as `SveaFlow-speaker-version.pdf`.
 - `index.html?embed` hides the keyboard hint and the fade-in, for use inside `speaker.html`.

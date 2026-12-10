@@ -60,7 +60,8 @@
   .s-title .logo { display: flex; align-items: center; gap: 20px; }
   .s-title .logo img { width: 72px; height: 72px; object-fit: contain; }
   .s-title .logo span { font: 700 36px/1 var(--display); letter-spacing: -.02em; }
-  .s-title h1 { margin-top: 52px; font-size: 88px; line-height: 1.06; }
+  .s-title .tag { margin-top: 40px; font: 500 22px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--violet); }
+  .s-title h1 { margin-top: 24px; font-size: 74px; line-height: 1.06; text-wrap: balance; }
   .s-title .lead { margin-top: 36px; margin-bottom: 32px; }
   .s-title .event { margin-top: auto; font: 500 20px/1 var(--mono); color: var(--graphite); }
   .team { align-self: end; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -207,10 +208,11 @@
 
   /* Progress strip: six build stages of an aircraft, one per step of the story. */
   .strip { position: absolute; right: 58px; bottom: 32px; display: flex; gap: 10px; z-index: 1; }
-  .strip span { width: 65px; height: 50px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 3px solid var(--hairline); padding-bottom: 6px; }
+  .strip span { position: relative; width: 65px; height: 50px; display: flex; align-items: flex-end; justify-content: center; border-bottom: 3px solid var(--hairline); padding-bottom: 6px; }
+  /* Two slides can share a build stage; the violet line then fills in steps, so every slide moves the strip. */
+  .strip .now::after { content: ""; position: absolute; left: 0; bottom: -3px; height: 3px; width: var(--fill, 100%); background: var(--violet); }
   .strip img { max-width: 58px; max-height: 38px; opacity: .2; filter: grayscale(1); }
   .strip .done img { opacity: .7; filter: none; }
-  .strip .now { border-bottom-color: var(--violet); }
   .strip .now img { opacity: 1; filter: none; }
 
   /* 1 */
@@ -230,8 +232,31 @@
   .s-challenge .costs { position: relative; }
   .costs .ic { display: block; font-size: 36px; margin-bottom: 18px; }
 
-  /* 3 */
-  .s-solution .picture { height: 468px; grid-template-rows: 1fr 1fr; gap: 18px; }
+  /* 3: AI and the source of truth */
+  .truth { margin-top: auto; height: 420px; display: grid; grid-template-columns: 400px 80px 420px 290px 1fr; align-items: center; }
+  .truth .sources { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+  .truth .fam b { display: block; font: 500 18px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--violet); margin-bottom: 8px; }
+  .truth .fam span { display: block; font: 400 23px/1.36 var(--body); color: var(--graphite); }
+  .truth .fam span::before, .s-solution .key span::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 0; border: 2px solid var(--graphite); margin-right: 12px; vertical-align: 2px; }
+  .truth .fam span.now { color: var(--ink); }
+  .truth .fam span.now::before, .s-solution .key span.now::before { background: var(--violet); border-color: var(--violet); }
+  .truth .feed { width: 80px; height: 100%; overflow: visible; }
+  .truth .feed path { fill: none; stroke: var(--graphite); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .truth .core { width: 420px; height: 420px; border-radius: 0; border: 2px solid var(--ink); background: var(--paper); position: relative; display: flex; align-items: center; justify-content: center; }
+  .truth .ring { position: absolute; left: 0; right: 0; text-align: center; font: 500 16px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+  .truth .ring.top { top: 58px; } .truth .ring.bot { bottom: 58px; color: var(--graphite); }
+  .truth .inner { width: 300px; height: 260px; border-radius: 0; background: var(--paper); border: 1.5px solid var(--hairline); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .truth .inner .model { width: 190px; max-height: 130px; object-fit: contain; }
+  .truth .inner b { margin-top: 8px; font: 700 28px/1.1 var(--display); letter-spacing: -.01em; }
+  .truth .bridge { margin: 0 22px; padding: 30px 16px; border-radius: 0; border: 2px solid var(--violet); background: #f1ebfd; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+  .truth .bridge .arrows { font: 400 30px/1 var(--mono); color: var(--violet); }
+  .truth .bridge b { font: 800 52px/1 var(--display); color: var(--violet); letter-spacing: -.02em; }
+  .truth .bridge span { font: 400 21px/1.25 var(--body); color: var(--ink); }
+  .truth .bridge em { margin-top: 6px; font: 500 16px/1 var(--mono); font-style: normal; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); }
+  .truth .people { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .truth .people .ic { font-size: 96px; color: var(--violet); }
+  .truth .people b { font: 700 32px/1.1 var(--display); text-align: center; }
+  .s-solution .key { margin-top: 22px; display: flex; gap: 32px; font: 400 18px/1 var(--body); color: var(--graphite); }
   .picture .lens { display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-content: start; }
   .picture .lens .ic { font-size: 32px; grid-row: span 2; margin-top: 2px; }
   .picture .lens span { grid-column: 2; }
@@ -333,6 +358,7 @@
   <symbol id="i-circle-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-file-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
   <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
   <symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
   <symbol id="i-file-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m10 13-2 2 2 2"/><path d="m14 17 2-2-2-2"/></symbol>
@@ -343,15 +369,16 @@
 <div class="stage" id="stage">
 
   <!-- 1. Title and team -->
-  <section class="slide s-title" data-stage="1" data-time="about 30 s" data-notes="Say: We are Shafir, Timothy, Gustaf and Jonathan. With SveaFlow, the whole team shapes the factory together, before a single machine moves. Planners, logistics and operators design the factory in one shared workspace, each through their own lens, and see the effect of every change before it is built. Then stop; the next slide shows why this matters.">
+  <section class="slide s-title" data-stage="1" data-time="about 30 s" data-notes="Say: We are Shafir, Timothy, Gustaf and Jonathan. SveaFlow is collaborative factory layout planning. The whole team shapes the factory together, and understands what every change means for safety, flow and output before anything is built. Planners, logistics and operators work in one shared workspace. Then stop; the next slide shows why this matters.">
     <div class="wrap">
       <div class="left">
         <div class="logo">
           <img src="assets/logo/sveaflow-logo.png" alt="SveaFlow logo">
           <span>SveaFlow</span>
         </div>
-        <h1>Shape the factory together, <span class="v">before a single machine moves.</span></h1>
-        <p class="lead">Planners, logistics and operators design the factory in one shared workspace, each through their own lens, and see the effect of every change before it is built.</p>
+        <p class="tag">Collaborative factory layout planning</p>
+        <h1>Shape the factory together, <span class="v">and understand every change before it’s built.</span></h1>
+        <p class="lead">Planners, logistics and operators in one shared workspace.</p>
         <div class="event">Aeronautics Hackathon 2026</div>
       </div>
       <div class="right">
@@ -378,16 +405,28 @@
     </div>
   </section>
 
-  <!-- 3. Our solution -->
-  <section class="slide s-solution" data-stage="3" data-time="about 45 s" data-notes="This is the vision. One shared model where every discipline proposes, checks and decides together. Walk the picture: the shared model in the centre, the four steps around it. Anyone proposes; the checks run at once; routes are verified against measured flows; people choose with the evidence in view. If asked what exists today: proposing, the geometry checks and the choice are built; route verification against measured data is next. Slide 7 makes that split.">
-    <h2>One shared model where every discipline <span class="v">proposes, checks and decides together.</span></h2>
-    <div class="picture">
-      <div class="lens tl"><svg class="ic" aria-hidden="true"><use href="#i-lightbulb"/></svg><b>Propose</b><span>Anyone can put a layout forward.</span></div>
-      <div class="lens tr"><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg><b>Check</b><span>Area, aisles and clashes, tested at once.</span></div>
-      <div class="hall"><img class="model" src="assets/3d/stage-3-violet.png" alt=""><b>The shared model</b><span>One 3D layout. Each role opens its own view.</span></div>
-      <div class="lens bl"><svg class="ic" aria-hidden="true"><use href="#i-route"/></svg><b>Verify routes</b><span>Against measured flows in the hall.</span></div>
-      <div class="lens br"><svg class="ic" aria-hidden="true"><use href="#i-square-check"/></svg><b>Decide</b><span>People choose, with the evidence in view.</span></div>
+  <!-- 3. Our solution: AI and the source of truth -->
+  <section class="slide s-solution" data-stage="3" data-time="about 40 s" data-notes="This is the vision, and where AI sits in it. In the centre is one source of truth: the factory model. Today it runs on drawings, CAD and machine dimensions. Next come takt and cycle times, routings and shift plans, deliveries, forklift tracks, efficiency logs, maintenance and safety reports. Everything that reaches the model passes through fixed rules that check and measure. The same layout always gives the same numbers, and each one can be traced. That part is deterministic. The AI sits between the room and the model. It understands what people say, turns it into questions the model can answer, and explains the results in plain language. That part is probabilistic, so it never produces a figure. People decide. If asked what exists today: the filled dots, the rules and the figures are built; the open dots are the vision. If asked which AI: speech becomes text, simple commands are recognised by fixed patterns, and open questions go to a language model.">
+    <h2>AI gives everyone at the table <span class="v">direct access to the factory’s single source of truth.</span></h2>
+    <div class="truth">
+      <div class="sources">
+        <div class="fam"><b>Layout</b><span class="now">Drawings and CAD</span><span class="now">Machine dimensions</span></div>
+        <div class="fam"><b>Production</b><span>Takt and cycle times</span><span>Routings and shift plans</span></div>
+        <div class="fam"><b>Logistics</b><span>Deliveries and stock</span><span>Forklift and AGV tracks</span></div>
+        <div class="fam"><b>Operations</b><span>Efficiency logs</span><span>Maintenance and safety reports</span></div>
+      </div>
+      <svg class="feed" viewBox="0 0 80 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 50 C45 50 35 200 80 200 M0 150 C45 150 35 200 80 200 M0 250 C45 250 35 200 80 200 M0 350 C45 350 35 200 80 200"/>
+      </svg>
+      <div class="core">
+        <span class="ring top">Rules check and measure</span>
+        <div class="inner"><img class="model" src="assets/3d/stage-3.png" alt=""><b>Source of truth</b></div>
+        <span class="ring bot">Deterministic</span>
+      </div>
+      <div class="bridge"><span class="arrows">⟵ ⟶</span><b>AI</b><span>Understands the room</span><em>Probabilistic</em></div>
+      <div class="people"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><b>People decide</b></div>
     </div>
+    <div class="key"><span class="now">In use today</span><span>Vision</span></div>
   </section>
 
   <!-- 4. Live demo: hand-over -->
@@ -499,11 +538,14 @@
   // Progress strip: an aircraft taking shape, one build stage per step of the story.
   slides.forEach(sl => {
     const n = +sl.dataset.stage || 0;
+    const same = slides.filter(o => +o.dataset.stage === n);
+    const part = (same.indexOf(sl) + 1) / same.length;
     const strip = document.createElement('div');
     strip.className = 'strip'; strip.setAttribute('aria-hidden', 'true');
     for (let k = 1; k <= 6; k++) {
       const cell = document.createElement('span');
       cell.className = k < n ? 'done' : k === n ? 'now' : '';
+      if (k === n) cell.style.setProperty('--fill', Math.round(part * 100) + '%');
       cell.innerHTML = '<img src="assets/3d/thumb-stage-' + k + '.png" alt="">';
       strip.appendChild(cell);
     }

@@ -2,6 +2,15 @@
 
 Newest first. Add an entry with every change; the format is in [AGENTS.md](AGENTS.md).
 
+## 2026-12-10: title and AI slide (Jonathan)
+- Slide 1: "Shape the factory together, and understand every change before it's built." New tag line above it, "Collaborative factory layout planning". Lead shortened to "Planners, logistics and operators in one shared workspace."
+- Slide 3 replaced: "AI gives everyone at the table direct access to the factory's single source of truth." Picture: data in four families (filled dot = in use today, open dot = vision), fixed rules around the shared model (deterministic), AI as the bridge to the people (probabilistic), people decide.
+- Why: the jury should see where the data comes from, what the AI does and what it does not do. "Understand" over "see", because the tool is about what a change means, not only how it looks.
+- Slide 3 uses squares and rectangles only, with a white source-of-truth box and a violet people icon, matching the other icons.
+- Progress strip: slides 3 and 4, and 5 and 6, share a build stage. The violet line now fills halfway on the first and fully on the second, so the strip moves on every slide.
+- speaker.html and the README headline table updated. The speaker PDF is not re-exported.
+- Still open: slide 6 notes and VOICEOVER.md say the assistant never changes the layout. In the app, the assistant can apply changes through checked tools. The team should agree on the wording before the final.
+
 ## 2026-12-09: 3D version (colleague's design, added by Jonathan)
 - Every slide: a progress strip of six build stages of an aircraft, bottom right; the current stage is underlined in violet.
 - Slides 1, 2, 3, 4, 8: renders of the build stages (the app's own unbranded aircraft models) and a wing jig.

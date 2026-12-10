@@ -16,9 +16,9 @@ One headline per slide states the point; read in order, the headlines tell the w
 
 | # | Headline | Notes timing |
 |---|---|---|
-| 1 | Shape the factory together, before a single machine moves. | about 30 s |
+| 1 | Shape the factory together, and understand every change before it’s built. | about 30 s |
 | 2 | A factory layout is never finished, and every change ripples into safety, flow and output. (four costs) | about 45 s |
-| 3 | One shared model where every discipline proposes, checks and decides together. | about 45 s |
+| 3 | AI gives everyone at the table direct access to the factory’s single source of truth. (data, rules, AI, people) | about 40 s |
 | 4 | Let's run a layout meeting, live. (screenshot; then the demo in the SveaFlow window) | about 15 s + 4 min |
 | 5 | Everyone tests their ideas live in the meeting, while the layout can still change. (compare, measure, assess) | about 30 s |
 | 6 | Nothing to install: the whole tool runs in a browser. (tech stack cards, offline line) | about 20 s |

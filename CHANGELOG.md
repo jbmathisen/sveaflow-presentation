@@ -9,7 +9,7 @@ Newest first. Add an entry with every change; the format is in [AGENTS.md](AGENT
 
 ## 2026-12-10: title and AI slide (Jonathan)
 - Slide 1: "Shape the factory together, and understand every change before it's built." New tag line above it, "Collaborative factory layout planning". Lead shortened to "Planners, logistics and operators in one shared workspace."
-- Slide 3 replaced: "AI gives everyone at the table direct access to the factory's single source of truth." Picture: data in four families (filled dot = in use today, open dot = vision), fixed rules around the shared model (deterministic), AI as the bridge to the people (probabilistic), people decide.
+- Slide 3 replaced: "AI gives everyone at the table direct access to the factory's single source of truth." Picture: data in four families (filled dot = in use today, open dot = vision), fixed rules around the shared model (deterministic), AI as the bridge to the people (probabilistic), human decision.
 - Why: the jury should see where the data comes from, what the AI does and what it does not do. "Understand" over "see", because the tool is about what a change means, not only how it looks.
 - Slide 3 uses squares and rectangles only, with a white source-of-truth box and a violet people icon, matching the other icons.
 - Progress strip: slides 3 and 4, and 5 and 6, share a build stage. The violet line now fills halfway on the first and fully on the second, so the strip moves on every slide.

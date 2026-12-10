@@ -2,6 +2,9 @@
 
 Newest first. Add an entry with every change; the format is in [AGENTS.md](AGENTS.md).
 
+## 2026-12-10: PowerPoint version (Jonathan)
+- New `SveaFlow-presentation.pptx`: the 14 slides (8 plus 6 backup) as full-slide pictures, with the short speaker points in each slide's notes. The text is not editable; export it again after changing the deck.
+
 ## 2026-12-10: backup slides (Jonathan)
 - Six backup slides after the ask, one per hard jury question: the AI getting it wrong, keeping data inside Saab, a second source of truth, existing simulation tools, what was real in the demo, heavy CAD and scale.
 - Each headline is the answer; the question sits above it. No progress strip on backup slides.

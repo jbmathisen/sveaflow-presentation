@@ -2,6 +2,10 @@
 
 Newest first. Add an entry with every change; the format is in [AGENTS.md](AGENTS.md).
 
+## 2026-12-10: short speaker points and new PDFs (Jonathan)
+- speaker.html: talking points cut to short keywords per slide; no stage directions.
+- Both PDFs exported again from the current deck.
+
 ## 2026-12-10: demo files and slide 4 (Jonathan)
 - New `demo/` folder: the meeting script and the mockup site plan (generic, fictional; no Saab material).
 - Slide 4: "Open SveaFlow" now opens the scripted meeting (`meeting=cast`, no microphone). Notes and speaker.html list the 14 beats in five parts.

@@ -202,6 +202,14 @@
   .s-after .col p b { font-weight: 700; color: var(--ink); }
 
 
+  /* ---------- Backup slides (after the ask, only if asked) ---------- */
+  .s-backup .q { font: 500 22px/1.3 var(--mono); letter-spacing: .04em; color: var(--violet); margin-bottom: 36px; max-width: 1300px; }
+  .s-backup h2 { font-size: 60px; }
+  .s-backup .pts { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 40px; }
+  .s-backup .col { border-top: 4px solid var(--violet); padding-top: 22px; }
+  .s-backup .col h3 { font: 700 34px/1.1 var(--display); }
+  .s-backup .col p { margin-top: 14px; font: 400 26px/1.4 var(--body); color: var(--graphite); }
+
   /* ---------- 3D version: build-stage models, icons, progress strip ---------- */
   .ic { width: 1em; height: 1em; flex: none; color: var(--violet); }
   .model { display: block; height: auto; pointer-events: none; user-select: none; }
@@ -523,6 +531,38 @@
     <img class="model" src="assets/3d/stage-6.png" alt="">
   </section>
 
+  <!-- Backup slides: only if asked. No progress strip. -->
+  <section class="slide s-backup" data-time="if asked" data-notes="Backup 1. AI understands, rules calculate. Misread request: visible on screen. Human decision.">
+    <p class="q">Backup 1 · What if the AI gets it wrong?</p>
+    <h2>The AI never produces a number, <span class="v">and people see every result before they decide.</span></h2>
+    <div class="pts"><div class="col"><h3>Figures</h3><p>Fixed rules compute every number. Same layout, same result.</p></div><div class="col"><h3>Commands</h3><p>Simple commands use fixed patterns. The language model handles open questions.</p></div><div class="col"><h3>People</h3><p>Results show on screen. A person picks the option.</p></div></div>
+  </section>
+  <section class="slide s-backup" data-time="if asked" data-notes="Backup 2. Core offline in the browser. In-house language model possible. Only weather and maps online.">
+    <p class="q">Backup 2 · Can Saab’s data stay inside Saab?</p>
+    <h2>The checks run offline, <span class="v">and the AI can run on a model Saab hosts itself.</span></h2>
+    <div class="pts"><div class="col"><h3>Offline</h3><p>Layout checks and figures run in the browser, with no internet.</p></div><div class="col"><h3>Own model</h3><p>The language model can be one Saab runs in-house.</p></div><div class="col"><h3>Online only for</h3><p>Weather and maps.</p></div></div>
+  </section>
+  <section class="slide s-backup" data-time="if asked" data-notes="Backup 3. Working copy for layout decisions. Every dimension shows its source. Export to simulation: next.">
+    <p class="q">Backup 3 · Aren’t you building a second source of truth next to CAD and PLM?</p>
+    <h2>The model reads from Saab’s systems <span class="v">and is where the team decides the layout.</span></h2>
+    <div class="pts"><div class="col"><h3>Reads</h3><p>Drawings and CAD today. Production and logistics systems are the vision.</p></div><div class="col"><h3>Traceable</h3><p>Every dimension shows its source: drawing, CAD, catalogue or estimate.</p></div><div class="col"><h3>Hands over</h3><p>The chosen layout goes on to simulation tools (next).</p></div></div>
+  </section>
+  <section class="slide s-backup" data-time="if asked" data-notes="Backup 4. Earlier step than simulation. Every role in the room. Hands the choice to simulation.">
+    <p class="q">Backup 4 · Why not use the simulation tools you already have?</p>
+    <h2>Simulation tests a chosen layout. <span class="v">SveaFlow is where the team chooses it.</span></h2>
+    <div class="pts"><div class="col"><h3>Before</h3><p>Many proposals, compared in the meeting, in minutes.</p></div><div class="col"><h3>Everyone</h3><p>Every role takes part. Nobody needs to know the tool.</p></div><div class="col"><h3>After</h3><p>The chosen layout goes to simulation (next).</p></div></div>
+  </section>
+  <section class="slide s-backup" data-time="if asked" data-notes="Backup 5. Script and voices for a reliable stage. Commands and figures live. Heatmap, escape routes: estimates.">
+    <p class="q">Backup 5 · The demo was scripted. What is real?</p>
+    <h2>The voices were scripted. <span class="v">Every command and every number ran live.</span></h2>
+    <div class="pts"><div class="col"><h3>Scripted</h3><p>Lines and voices, so the demo is reliable on stage.</p></div><div class="col"><h3>Live</h3><p>Every command and figure, computed in the tool as you watched.</p></div><div class="col"><h3>Estimates</h3><p>Heatmap and escape routes are model estimates, for discussion.</p></div></div>
+  </section>
+  <section class="slide s-backup" data-time="if asked" data-notes="Backup 6. OpenCascade reads the CAD, triangles, simplify within 1%, compress. 271 MB → 3.3 MB, done in advance. Whole factory: vision.">
+    <p class="q">Backup 6 · Does it scale to heavy CAD and a whole factory?</p>
+    <h2>Heavy CAD is converted once, in advance: <span class="v">a 271 MB model became 3.3 MB.</span></h2>
+    <div class="pts"><div class="col"><h3>Small files</h3><p>Up to about 20 MB convert in the browser in seconds.</p></div><div class="col"><h3>Large files</h3><p>Converted ahead of time with OpenCascade, simplified within 1% error.</p></div><div class="col"><h3>Today</h3><p>Several buildings on one site. A whole factory is the vision.</p></div></div>
+  </section>
+
   </div>
 
 <div class="hud" id="hud"><span id="clock">0:00</span><span class="muted" id="budget">/ 7:00</span></div>
@@ -537,6 +577,7 @@
   const slides = Array.from(document.querySelectorAll('.slide'));
   // Progress strip: an aircraft taking shape, one build stage per step of the story.
   slides.forEach(sl => {
+    if (!sl.dataset.stage) return;
     const n = +sl.dataset.stage || 0;
     const same = slides.filter(o => +o.dataset.stage === n);
     const part = (same.indexOf(sl) + 1) / same.length;

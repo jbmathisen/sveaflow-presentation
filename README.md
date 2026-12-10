@@ -24,6 +24,12 @@ One headline per slide states the point; read in order, the headlines tell the w
 | 6 | Nothing to install: the whole tool runs in a browser. (tech stack cards, offline line) | about 20 s |
 | 7 | You can compare layouts today, before anyone simulates them. | about 40 s |
 | 8 | Let us test it in one of your layout meetings. | end |
+| B1 | The AI never produces a number, and people see every result before they decide. (if asked: What if the AI gets it wrong?) | if asked |
+| B2 | The checks run offline, and the AI can run on a model Saab hosts itself. (if asked: Can Saab’s data stay inside Saab?) | if asked |
+| B3 | The model reads from Saab’s systems and is where the team decides the layout. (if asked: Aren’t you building a second source of truth next to CAD and PLM?) | if asked |
+| B4 | Simulation tests a chosen layout. SveaFlow is where the team chooses it. (if asked: Why not use the simulation tools you already have?) | if asked |
+| B5 | The voices were scripted. Every command and every number ran live. (if asked: The demo was scripted. What is real?) | if asked |
+| B6 | Heavy CAD is converted once, in advance: a 271 MB model became 3.3 MB. (if asked: Does it scale to heavy CAD and a whole factory?) | if asked |
 
 The previous version of the deck is kept as `v1.html`.
 

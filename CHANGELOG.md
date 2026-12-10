@@ -2,6 +2,11 @@
 
 Newest first. Add an entry with every change; the format is in [AGENTS.md](AGENTS.md).
 
+## 2026-12-10: backup slides (Jonathan)
+- Six backup slides after the ask, one per hard jury question: the AI getting it wrong, keeping data inside Saab, a second source of truth, existing simulation tools, what was real in the demo, heavy CAD and scale.
+- Each headline is the answer; the question sits above it. No progress strip on backup slides.
+- speaker.html has a page per backup slide with keywords.
+
 ## 2026-12-10: short speaker points and new PDFs (Jonathan)
 - speaker.html: talking points cut to short keywords per slide; no stage directions.
 - Both PDFs exported again from the current deck.

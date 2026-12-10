@@ -62,7 +62,7 @@ Fictional teammates. English with a light Swedish accent. Each has a cursor with
 
 | Beat | Who | Line | Runs | Cursor | On screen |
 |---|---|---|---|---|---|
-| **4** | Karin | "Let's see A first." | Show option A | | A on the floor |
+| **4** | Karin | "Let's look at A first." | Show option A | | A on the floor |
 | | Johan | "Hmm. A cuts our walking a lot… but the forklifts still cross our aisle three times a day." | | Johan to the kitting table | |
 | | Erik | "What about B?" | Show option B | | B on the floor |
 | | Erik | "Yeah, B keeps the trucks away from people. Half the crossings. I'd go for B." | | Erik to the aisle crossing | |

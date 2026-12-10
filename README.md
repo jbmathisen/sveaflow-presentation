@@ -69,3 +69,9 @@ Adjust it to the port and query you use when you run SveaFlow locally (see `5-ko
 - The deck is in English. The tool's material is in Swedish.
 - Demo figures and the meeting are prototype material. Slide 6 says so in one line.
 - Team roles are not shown. Add them on slide 1 when confirmed.
+
+## Demo files
+
+- [demo/live-meeting-script.md](demo/live-meeting-script.md): the scripted meeting, beat by beat, with what to say between beats.
+- [demo/A-site-plan.pdf](demo/A-site-plan.pdf): the mockup site plan to drop into SveaFlow at the start of the demo.
+- The demo runs at `http://localhost:5173/?stage&meeting=cast` (no microphone). The "Open SveaFlow" button on slide 4 opens that address.

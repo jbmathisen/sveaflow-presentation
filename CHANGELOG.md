@@ -2,6 +2,11 @@
 
 Newest first. Add an entry with every change; the format is in [AGENTS.md](AGENTS.md).
 
+## 2026-12-10: demo files and slide 4 (Jonathan)
+- New `demo/` folder: the meeting script and the mockup site plan (generic, fictional; no Saab material).
+- Slide 4: "Open SveaFlow" now opens the scripted meeting (`meeting=cast`, no microphone). Notes and speaker.html list the 14 beats in five parts.
+- README links the demo files.
+
 ## 2026-12-10: title and AI slide (Jonathan)
 - Slide 1: "Shape the factory together, and understand every change before it's built." New tag line above it, "Collaborative factory layout planning". Lead shortened to "Planners, logistics and operators in one shared workspace."
 - Slide 3 replaced: "AI gives everyone at the table direct access to the factory's single source of truth." Picture: data in four families (filled dot = in use today, open dot = vision), fixed rules around the shared model (deterministic), AI as the bridge to the people (probabilistic), people decide.

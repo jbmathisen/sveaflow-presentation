@@ -430,7 +430,7 @@
   </section>
 
   <!-- 4. Live demo: hand-over -->
-  <section class="slide s-hand" data-stage="3" data-time="about 15 s, then the 4 min demo" data-notes="Say: let's run a layout meeting, live. Then switch to the SveaFlow window; it should already be open on the demo page. Demo beats, about 4 minutes: new hall (floor plan, 3D, material flow) about 1 min; layout options with figures, pick one, about 1.5 min; safety (heatmap, choke points, escape routes) about 1 min; logistics outside (site, detour, shift change) about 30 s. Pause after 'go with option...'. Say once: the meeting is a scripted prototype, and the heatmap and escape routes are model estimates. Full script: 10-demo/demo-script.md. Before going on stage: reload the SveaFlow window once. Press Open SveaFlow only if the window was closed; the address is TOOL_URL at the bottom of this file.">
+  <section class="slide s-hand" data-stage="3" data-time="about 15 s, then about 4.5 min demo" data-notes="Say: let's run a layout meeting, live. Then switch to the SveaFlow window, open on the scripted meeting (TOOL_URL, meeting=cast; it never uses the microphone). By hand: drop A-site-plan.pdf, double-click the aircraft assembly hall, press Meeting; four colleagues join. Then press the full stop key once per beat, 14 beats, about 4.5 minutes. Part 1, beats 1 to 2: the layout comes in. Part 2, beats 3 to 7: three options with figures, and the team goes with A. Part 3, beats 8 to 10: risk heatmap, a choke point at kitting, a pallet moved off the escape route. Part 4, beat 11: what changed, and no machine moved. Part 5, beats 12 to 14: outside the hall, the ring road and the shift change, ending on B. Say once: the meeting is a scripted prototype with generated voices, and the heatmap and escape routes are model estimates. If a beat is still finishing, a press is ignored; press again. Full script: demo/live-meeting-script.md in this repo. Before going on stage: reload the SveaFlow window once. Press Open SveaFlow only if the window was closed.">
     <div class="wrap">
       <div class="left">
         <h2>Let's run a layout meeting, <span class="v">live.</span></h2>
@@ -531,7 +531,7 @@
 
 <script>
   /* Set the address of the tool here. Adjust the port and query to the one you run. */
-  const TOOL_URL = 'http://localhost:5173/?stage&meeting=browser';
+  const TOOL_URL = 'http://localhost:5173/?stage&meeting=cast';
 
   if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
   const slides = Array.from(document.querySelectorAll('.slide'));
